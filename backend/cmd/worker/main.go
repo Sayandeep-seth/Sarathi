@@ -15,9 +15,9 @@ import (
 	"syscall"
 	"time"
 
-	"sarathi/app/bootstrap"
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/app/bootstrap"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 func main() {

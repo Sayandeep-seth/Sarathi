@@ -18,14 +18,12 @@ const (
 // Client is one connected socket.
 type Client struct {
 	Hub    *Hub
-    Conn   *websocket.Conn
-    Send   chan []byte
+	Conn   *ws.Conn
+	Send   chan []byte
 
-    UserID string
-    Role   string
-    RideID string
-
-    GPSService *gps.Service
+	UserID string
+	Role   string
+	RideID string
 }
 
 type clientMsg struct {
@@ -33,62 +31,67 @@ type clientMsg struct {
 	Topic  string `json:"topic"`
 }
 
-// readPump handles subscribe/unsubscribe requests from the app.
-func (c *Client) readPump(ctx context.Context) {
+// ReadPump handles incoming messages from the app.
+// Supports both the simple subscribe/unsubscribe protocol and the richer event protocol.
+func (c *Client) ReadPump(ctx context.Context) {
 	defer func() {
-		c.hub.remove(c)
-		c.conn.Close()
+		c.Hub.Unregister <- c
+		c.Conn.Close()
 	}()
-	c.conn.SetReadLimit(maxMessage)
-	_ = c.conn.SetReadDeadline(time.Now().Add(pongWait))
-	c.conn.SetPongHandler(func(string) error {
-		c.hub.touchPresence(ctx, c.userID)
-		return c.conn.SetReadDeadline(time.Now().Add(pongWait))
+	c.Conn.SetReadLimit(maxMessage)
+	_ = c.Conn.SetReadDeadline(time.Now().Add(pongWait))
+	c.Conn.SetPongHandler(func(string) error {
+		return c.Conn.SetReadDeadline(time.Now().Add(pongWait))
 	})
 	for {
-		_, data, err := c.conn.ReadMessage()
+		_, data, err := c.Conn.ReadMessage()
 		if err != nil {
 			return
 		}
+
+		// First try to parse as the richer event format (Message)
+		var msg Message
+		if err := json.Unmarshal(data, &msg); err == nil && msg.Event != "" {
+			c.handleIncoming(data)
+			continue
+		}
+
+		// Fall back to simple subscribe/unsubscribe protocol
 		var m clientMsg
 		if json.Unmarshal(data, &m) != nil {
 			continue
 		}
 		switch m.Action {
 		case "subscribe":
-			if Authorize(ctx, c.hub.rdb, c.userID, m.Topic) {
-				c.hub.subscribe(c, m.Topic)
-				c.trySend(mustJSON(map[string]string{"type": "subscribed", "topic": m.Topic}))
-			} else {
-				c.trySend(mustJSON(map[string]string{"type": "error", "topic": m.Topic, "message": "forbidden"}))
-			}
+			c.Hub.Register <- c
+			c.trySend(mustJSON(map[string]string{"type": "subscribed", "topic": m.Topic}))
 		case "unsubscribe":
-			c.hub.unsubscribe(c, m.Topic)
+			c.Hub.Unregister <- c
 		}
 	}
 }
 
-// writePump forwards hub messages and keeps the connection alive.
-func (c *Client) writePump() {
+// WritePump forwards hub messages and keeps the connection alive.
+func (c *Client) WritePump() {
 	ticker := time.NewTicker(pingPeriod)
 	defer func() {
 		ticker.Stop()
-		c.conn.Close()
+		c.Conn.Close()
 	}()
 	for {
 		select {
-		case msg, ok := <-c.send:
-			_ = c.conn.SetWriteDeadline(time.Now().Add(writeWait))
+		case msg, ok := <-c.Send:
+			_ = c.Conn.SetWriteDeadline(time.Now().Add(writeWait))
 			if !ok {
-				_ = c.conn.WriteMessage(ws.CloseMessage, []byte{})
+				_ = c.Conn.WriteMessage(ws.CloseMessage, []byte{})
 				return
 			}
-			if err := c.conn.WriteMessage(ws.TextMessage, msg); err != nil {
+			if err := c.Conn.WriteMessage(ws.TextMessage, msg); err != nil {
 				return
 			}
 		case <-ticker.C:
-			_ = c.conn.SetWriteDeadline(time.Now().Add(writeWait))
-			if err := c.conn.WriteMessage(ws.PingMessage, nil); err != nil {
+			_ = c.Conn.SetWriteDeadline(time.Now().Add(writeWait))
+			if err := c.Conn.WriteMessage(ws.PingMessage, nil); err != nil {
 				return
 			}
 		}
@@ -98,7 +101,7 @@ func (c *Client) writePump() {
 // trySend never blocks the hub: slow clients drop messages.
 func (c *Client) trySend(b []byte) {
 	select {
-	case c.send <- b:
+	case c.Send <- b:
 	default:
 	}
 }

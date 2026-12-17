@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"sarathi/internal/common/constants"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
 )
 
 // Point is a WGS84 coordinate.

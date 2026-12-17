@@ -1,8 +1,8 @@
 package pickup_return
 
 import (
-	"sarathi/internal/common/constants"
-	apperr "sarathi/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
 )
 
 // ClassForSeats maps the only allowed choice (5 or 7 seats) to the driver GEO set.

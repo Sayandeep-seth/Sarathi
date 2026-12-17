@@ -6,7 +6,7 @@ package daily_bus
 import (
 	"math"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Stop is a bus stop; office-front stops are added where the bus can reach them.

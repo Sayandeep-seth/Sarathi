@@ -5,8 +5,8 @@ package pricing
 import (
 	"math"
 
-	"sarathi/internal/common/constants"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // RateCard is the per-class distance/time tariff.

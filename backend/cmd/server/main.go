@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"sarathi/app/bootstrap"
+	"github.com/sarathi/sarathi/backend/app/bootstrap"
 )
 
 func main() {

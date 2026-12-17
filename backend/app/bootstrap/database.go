@@ -7,7 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"sarathi/app/config"
+	"github.com/sarathi/sarathi/backend/app/config"
 )
 
 // NewPostgres opens the connection pool and verifies connectivity.

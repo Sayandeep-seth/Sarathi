@@ -7,7 +7,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	apperr "sarathi/internal/common/errors"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
 )
 
 // Driver is the registered driver + vehicle profile.

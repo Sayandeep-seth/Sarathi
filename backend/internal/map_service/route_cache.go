@@ -3,8 +3,8 @@ package map_service
 import (
 	"context"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // RouteCache caches two layers:

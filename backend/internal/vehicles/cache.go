@@ -6,7 +6,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 // Cache keeps car specs and the "live scrolling" model autocomplete index in Redis.

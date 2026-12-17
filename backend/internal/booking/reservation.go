@@ -7,7 +7,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 // Reservations keeps future bookings in a sorted set by pickup time; the worker

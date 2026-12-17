@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 // Event is the envelope every realtime message uses.

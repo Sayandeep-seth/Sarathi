@@ -9,7 +9,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // These tests need a real Redis: REDIS_TEST_ADDR=localhost:6379 go test ./internal/cache/...

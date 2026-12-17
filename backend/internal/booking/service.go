@@ -5,17 +5,17 @@ import (
 	"log/slog"
 	"time"
 
-	"sarathi/internal/analytics"
-	"sarathi/internal/cache"
-	"sarathi/internal/common/constants"
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/utils"
-	"sarathi/internal/dispatch"
-	"sarathi/internal/driver"
-	"sarathi/internal/notifications"
-	"sarathi/internal/payments"
-	"sarathi/internal/pricing"
-	"sarathi/internal/websocket"
+	"github.com/sarathi/sarathi/backend/internal/analytics"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/dispatch"
+	"github.com/sarathi/sarathi/backend/internal/driver"
+	"github.com/sarathi/sarathi/backend/internal/notifications"
+	"github.com/sarathi/sarathi/backend/internal/payments"
+	"github.com/sarathi/sarathi/backend/internal/pricing"
+	"github.com/sarathi/sarathi/backend/internal/websocket"
 )
 
 // Booking is any trip of any type.

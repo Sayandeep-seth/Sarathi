@@ -6,8 +6,8 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/constants"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
 )
 
 // Fares looks up operator fares per leg.

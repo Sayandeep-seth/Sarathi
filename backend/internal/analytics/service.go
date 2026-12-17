@@ -11,9 +11,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/response"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/response"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Metric names.

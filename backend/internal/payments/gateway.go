@@ -9,7 +9,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Order is a gateway order the app pays against.

@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"time"
 
-	"sarathi/internal/cache"
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/websocket"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/websocket"
 )
 
 const maxAttempts = 8

@@ -6,8 +6,8 @@ package transit_pass
 import (
 	"time"
 
-	"sarathi/internal/common/constants"
-	apperr "sarathi/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
 )
 
 // LegSpec is one ride of a saved route.

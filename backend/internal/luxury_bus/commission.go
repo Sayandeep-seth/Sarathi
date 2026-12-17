@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // OwnerFoodCommission is the fixed share of every food order paid to the bus owner

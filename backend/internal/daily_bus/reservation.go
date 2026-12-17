@@ -3,7 +3,7 @@ package daily_bus
 import (
 	"time"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Ticket kinds.

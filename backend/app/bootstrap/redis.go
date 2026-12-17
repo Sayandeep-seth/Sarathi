@@ -5,8 +5,8 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/app/config"
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/app/config"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 // NewRedis connects to Redis and preloads the Lua scripts.

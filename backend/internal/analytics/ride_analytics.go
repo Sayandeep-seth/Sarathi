@@ -6,8 +6,8 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // RecordRide updates ride counters by booking type, revenue, demand heatmap and

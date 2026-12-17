@@ -7,9 +7,9 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/app/config"
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/app/config"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // CompatResult says whether a car fits a road.

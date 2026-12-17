@@ -3,8 +3,8 @@ package tourist
 import (
 	"context"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/pricing"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/pricing"
 )
 
 // default per-day tariffs (INR) by class

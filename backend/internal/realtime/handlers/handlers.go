@@ -8,15 +8,15 @@ import (
 	"log/slog"
 	"time"
 
-	"sarathi/backend/internal/dispatch"
-	"sarathi/backend/internal/geo"
-	"sarathi/backend/internal/realtime"
+	"github.com/sarathi/sarathi/backend/internal/dispatch"
+	"github.com/sarathi/sarathi/backend/internal/geo"
+	"github.com/sarathi/sarathi/backend/internal/realtime"
 )
 
 type Deps struct {
 	Drivers  *geo.DriverIndex
 	Stations *geo.StationTracker
-	Dispatch *dispatch.Service
+	Dispatch *dispatch.TripService
 	Pub      *realtime.Publisher
 	Log      *slog.Logger
 }

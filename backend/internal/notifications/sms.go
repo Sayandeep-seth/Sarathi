@@ -10,7 +10,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 // SMSSender sends SMS (OTP, QR pass links, bus boarding alerts).

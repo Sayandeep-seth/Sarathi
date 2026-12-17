@@ -3,9 +3,9 @@ package tourist
 import (
 	"net/http"
 
-	"sarathi/internal/common/response"
-	"sarathi/internal/common/utils"
-	"sarathi/internal/pricing"
+	"github.com/sarathi/sarathi/backend/internal/common/response"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/pricing"
 )
 
 type Handler struct{ svc *Service }

@@ -3,7 +3,7 @@ package shared_ride
 import (
 	"context"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Match is an open trip a new rider can join.

@@ -1,7 +1,7 @@
 package shared_ride
 
 import (
-	"sarathi/internal/pricing"
+	"github.com/sarathi/sarathi/backend/internal/pricing"
 )
 
 // Discount by number of riders in the pool (incl. this one).

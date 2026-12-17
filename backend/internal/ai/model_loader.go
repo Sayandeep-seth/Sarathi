@@ -9,7 +9,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 // ModelLoader tracks which model version is live. The version lives in Redis so

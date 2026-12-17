@@ -9,8 +9,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/utils"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Station is a fuel station.

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"sarathi/internal/common/constants"
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Spec is the physical and energy specification of a car model.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // RouteFeatures describe a candidate route for ETA prediction.

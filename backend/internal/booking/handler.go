@@ -4,10 +4,10 @@ import (
 	"net/http"
 	"time"
 
-	"sarathi/internal/common/constants"
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/response"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/response"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 type Handler struct{ svc *Service }

@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Availability: one 24-bit bitmap per car per day; bit h = hour h is booked.

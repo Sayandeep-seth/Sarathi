@@ -5,9 +5,9 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
-	"sarathi/internal/driver"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/driver"
 )
 
 // Candidate is a driver who could take a ride.

@@ -3,7 +3,7 @@ package gps
 import (
 	"net/http"
 
-	"sarathi/internal/common/response"
+	"github.com/sarathi/sarathi/backend/internal/common/response"
 )
 
 type Handler struct{ svc *Service }

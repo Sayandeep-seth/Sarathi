@@ -6,7 +6,7 @@ import (
 	"io"
 	"net/http"
 
-	apperr "sarathi/internal/common/errors"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
 )
 
 // JSON writes v as JSON with the given status.

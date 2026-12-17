@@ -3,8 +3,8 @@ package shared_ride
 import (
 	"net/http"
 
-	"sarathi/internal/common/response"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/response"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 type Handler struct{ svc *Service }

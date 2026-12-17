@@ -6,9 +6,9 @@ import (
 	"sort"
 	"time"
 
-	"sarathi/internal/ai"
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/ai"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // RouteRequest: starting location, destination and car name.

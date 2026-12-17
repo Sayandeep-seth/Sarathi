@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Stop is a tourist place on the trip.

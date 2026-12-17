@@ -18,8 +18,8 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/backend/internal/geo"
-	"sarathi/backend/internal/realtime"
+	"github.com/sarathi/sarathi/backend/internal/geo"
+	"github.com/sarathi/sarathi/backend/internal/realtime"
 )
 
 type Mode string
@@ -49,7 +49,8 @@ type TripRepository interface {
 	MarkDriverAssigned(ctx context.Context, tripID, driverID string) error
 }
 
-type Service struct {
+// TripService handles real-time trip dispatch (pickup-return, solo, shared) with atomic accept.
+type TripService struct {
 	rdb      redis.UniversalClient
 	drivers  *geo.DriverIndex
 	pub      *realtime.Publisher
@@ -60,8 +61,8 @@ type Service struct {
 	MaxOffer int // drivers offered at once
 }
 
-func NewService(rdb redis.UniversalClient, drivers *geo.DriverIndex, pub *realtime.Publisher, repo TripRepository, log *slog.Logger) *Service {
-	return &Service{
+func NewTripService(rdb redis.UniversalClient, drivers *geo.DriverIndex, pub *realtime.Publisher, repo TripRepository, log *slog.Logger) *TripService {
+	return &TripService{
 		rdb: rdb, drivers: drivers, pub: pub, repo: repo,
 		log:      log.With("component", "dispatch"),
 		OfferTTL: 20 * time.Second,
@@ -77,7 +78,7 @@ var ErrNoDrivers = errors.New("no drivers available nearby")
 
 // Offer is called by the REST handler that creates the trip (after the trip
 // row is inserted in Postgres). Returns how many drivers were offered the ride.
-func (s *Service) Offer(ctx context.Context, req RideRequest) (int, error) {
+func (s *TripService) Offer(ctx context.Context, req RideRequest) (int, error) {
 	if req.Mode == ModePickupReturn && req.VehicleClass != "hatch5" && req.VehicleClass != "sedan5" && req.VehicleClass != "suv7" {
 		return 0, fmt.Errorf("pickup_return only supports 5 or 7 seat classes")
 	}
@@ -149,7 +150,7 @@ func (s *Service) Offer(ctx context.Context, req RideRequest) (int, error) {
 	return len(chosen), nil
 }
 
-// acceptScript makes "first driver wins" atomic. Redis runs a Lua script
+// tripAcceptScript makes "first driver wins" atomic. Redis runs a Lua script
 // without interleaving any other command, so two drivers tapping Accept in
 // the same millisecond can never both get the trip.
 //
@@ -158,7 +159,7 @@ func (s *Service) Offer(ctx context.Context, req RideRequest) (int, error) {
 //
 // NOTE: uses keys from different hash slots, fine for single Redis / Sentinel.
 // For Redis Cluster, use hash tags e.g. trip:{abc} and keep driver status in the trip slot.
-var acceptScript = redis.NewScript(`
+var tripAcceptScript = redis.NewScript(`
 if redis.call('HGET', KEYS[1], 'status') ~= 'searching' then return 0 end
 if redis.call('SISMEMBER', KEYS[2], ARGV[1]) == 0 then return -1 end
 if redis.call('GET', KEYS[4]) ~= 'idle' then return -2 end
@@ -173,9 +174,9 @@ var (
 	ErrNotIdle      = realtime.NewClientError("not_idle", "go online and finish your current trip first")
 )
 
-func (s *Service) Accept(ctx context.Context, tripID, driverID string) error {
+func (s *TripService) Accept(ctx context.Context, tripID, driverID string) error {
 	keys := []string{tripKey(tripID), tripOfferedKey(tripID), realtime.TripMembersKey(tripID), geo.DriverStatusKey(driverID)}
-	res, err := acceptScript.Run(ctx, s.rdb, keys, driverID).Int()
+	res, err := tripAcceptScript.Run(ctx, s.rdb, keys, driverID).Int()
 	if err != nil {
 		return err
 	}
@@ -220,13 +221,13 @@ func (s *Service) Accept(ctx context.Context, tripID, driverID string) error {
 }
 
 // Decline removes the driver from the offer list.
-func (s *Service) Decline(ctx context.Context, tripID, driverID string) error {
+func (s *TripService) Decline(ctx context.Context, tripID, driverID string) error {
 	return s.rdb.SRem(ctx, tripOfferedKey(tripID), driverID).Err()
 }
 
 // UpdateStatus is called by REST endpoints / the driver app for the rest of
 // the trip lifecycle: arriving, started, completed, cancelled.
-func (s *Service) UpdateStatus(ctx context.Context, tripID, status string) error {
+func (s *TripService) UpdateStatus(ctx context.Context, tripID, status string) error {
 	driverID, _ := s.rdb.HGet(ctx, tripKey(tripID), "driver_id").Result()
 	pipe := s.rdb.TxPipeline()
 	pipe.HSet(ctx, tripKey(tripID), "status", status)
@@ -243,7 +244,7 @@ func (s *Service) UpdateStatus(ctx context.Context, tripID, status string) error
 
 // AssignedDriver tells the location handler whether to forward a driver's
 // GPS to trip:{id}.
-func (s *Service) AssignedDriver(ctx context.Context, tripID string) (string, error) {
+func (s *TripService) AssignedDriver(ctx context.Context, tripID string) (string, error) {
 	id, err := s.rdb.HGet(ctx, tripKey(tripID), "driver_id").Result()
 	if errors.Is(err, redis.Nil) {
 		return "", nil
@@ -253,7 +254,7 @@ func (s *Service) AssignedDriver(ctx context.Context, tripID string) (string, er
 
 // AddSharedPassenger adds a co-passenger to an already running shared trip so
 // they can subscribe to trip:{id} and see the same car moving.
-func (s *Service) AddSharedPassenger(ctx context.Context, tripID, passengerID string) error {
+func (s *TripService) AddSharedPassenger(ctx context.Context, tripID, passengerID string) error {
 	pipe := s.rdb.TxPipeline()
 	pipe.SAdd(ctx, realtime.TripMembersKey(tripID), passengerID)
 	_ = s.pub.PublishPipe(ctx, pipe, realtime.TripTopic(tripID), realtime.TypeTripStatus, map[string]any{

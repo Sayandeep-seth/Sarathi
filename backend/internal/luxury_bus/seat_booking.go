@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"sarathi/internal/cache"
-	apperr "sarathi/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
 )
 
 // Seats wraps the generic slot bitmap for a bus trip (sr:{lbus:seats:<trip>}).

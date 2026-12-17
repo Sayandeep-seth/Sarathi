@@ -12,8 +12,7 @@ import (
 	ws "github.com/gorilla/websocket"
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 type Hub struct {
@@ -22,15 +21,15 @@ type Hub struct {
 	log        *slog.Logger
 	upgrader   ws.Upgrader
 
-	mu     sync.RWMutex
-	topics map[string]map[*Client]struct{}
-	subs   map[*Client]map[string]struct{}
-	Clients map[*Client]bool
-    Rooms   map[string]*Room
+	mu       sync.RWMutex
+	topics   map[string]map[*Client]struct{}
+	subs     map[*Client]map[string]struct{}
+	Clients  map[*Client]bool
+	Rooms    map[string]*Room
 
-    Register   chan *Client
-    Unregister chan *Client
-    Broadcast  chan []byte
+	Register   chan *Client
+	Unregister chan *Client
+	Broadcast  chan []byte
 }
 
 func NewHub(rdb *redis.Client, instanceID string, log *slog.Logger) *Hub {
@@ -39,10 +38,11 @@ func NewHub(rdb *redis.Client, instanceID string, log *slog.Logger) *Hub {
 		upgrader: ws.Upgrader{ReadBufferSize: 1024, WriteBufferSize: 1024, CheckOrigin: func(*http.Request) bool { return true }},
 		topics:   map[string]map[*Client]struct{}{},
 		subs:     map[*Client]map[string]struct{}{},
-		Clients:    make(map[*Client]bool),
-        Register:   make(chan *Client),
-        Unregister: make(chan *Client),
-        Broadcast:  make(chan []byte)
+		Clients:  make(map[*Client]bool),
+		Rooms:    make(map[string]*Room),
+		Register:   make(chan *Client),
+		Unregister: make(chan *Client),
+		Broadcast:  make(chan []byte),
 	}
 }
 
@@ -69,109 +69,26 @@ func (h *Hub) Run(ctx context.Context) {
 	}
 }
 
-package websocket
-
-import (
-    "sync"
-)
-
-type Hub struct {
-    Clients map[*Client]bool
-    Rooms  map[string]map[*Client]bool
-
-    Register   chan *Client
-    Unregister chan *Client
-
-    mu sync.RWMutex
-}
-
-func NewHub() *Hub {
-    return Hub{
-        Clients:    make(map[*Client]bool),
-        Rooms:      make(map[string]map[*Client]bool),
-        Register:   make(chan *Client),
-        Unregister: make(chan *Client),
-    }
-}
-
-func (h *Hub) Run() {
-    for {
-        select {
-        case client := <-h.Register:
-            h.mu.Lock()
-            h.Clients[client] = true
-            h.mu.Unlock()
-
-        case client := <-h.Unregister:
-            h.mu.Lock()
-
-            if _, ok := h.Clients[client]; ok {
-                delete(h.Clients, client)
-
-                for roomID, members := range h.Rooms {
-                    delete(members, client)
-
-                    if len(members) == 0 {
-                        delete(h.Rooms, roomID)
-                    }
-                }
-
-                close(client.Send)
-            }
-
-            h.mu.Unlock()
-        }
-    }
-}
-
-func (h *Hub) JoinRoom(roomID string, client *Client) {
-    h.mu.Lock()
-    defer h.mu.Unlock()
-
-    if h.Rooms[roomID] == nil {
-        h.Rooms[roomID] = make(map[*Client]bool)
-    }
-
-    h.Rooms[roomID][client] = true
-}
-
-func (h *Hub) LeaveRoom(roomID string, client *Client) {
-    h.mu.Lock()
-    defer h.mu.Unlock()
-
-    if members, ok := h.Rooms[roomID]; ok {
-        delete(members, client)
-
-        if len(members) == 0 {
-            delete(h.Rooms, roomID)
-        }
-    }
-}
-
+// SendToRoom sends a message to all clients in a room.
 func (h *Hub) SendToRoom(roomID string, message []byte) {
-    h.mu.RLock()
-    defer h.mu.RUnlock()
+	h.mu.RLock()
+	defer h.mu.RUnlock()
 
-    for client := range h.Rooms[roomID] {
-        select {
-        case client.Send <- message:
-        default:
-            // Client's outgoing queue is full.
-            // Its connection will be closed by the client lifecycle.
-        }
-    }
+	if room, ok := h.Rooms[roomID]; ok {
+		for client := range room.Clients {
+			client.trySend(message)
+		}
+	}
 }
 
+// SendToUser sends a message to a specific user by userID.
 func (h *Hub) SendToUser(userID string, message []byte) {
-    h.mu.RLock()
-    defer h.mu.RUnlock()
+	h.mu.RLock()
+	defer h.mu.RUnlock()
 
-    for client := range h.Clients {
-        if client.UserID == userID {
-            select {
-            case client.Send <- message:
-            default:
-            }
-        }
-    }
+	for client := range h.Clients {
+		if client.UserID == userID {
+			client.trySend(message)
+		}
+	}
 }

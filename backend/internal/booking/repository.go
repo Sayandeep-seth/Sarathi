@@ -8,7 +8,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	apperr "sarathi/internal/common/errors"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
 )
 
 // Repository persists bookings (Postgres is the source of truth; Redis the hot copy).

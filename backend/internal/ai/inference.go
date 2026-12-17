@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Inference wraps the client with a Redis prediction cache keyed by

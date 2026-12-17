@@ -10,10 +10,10 @@ import (
 	"sort"
 	"time"
 
-	"sarathi/app/bootstrap"
-	"sarathi/app/config"
-	"sarathi/internal/cache"
-	"sarathi/internal/common/logger"
+	"github.com/sarathi/sarathi/backend/app/bootstrap"
+	"github.com/sarathi/sarathi/backend/app/config"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/logger"
 )
 
 func main() {

@@ -11,9 +11,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/app/config"
-	"sarathi/internal/common/logger"
-	"sarathi/internal/common/response"
+	"github.com/sarathi/sarathi/backend/app/config"
+	"github.com/sarathi/sarathi/backend/internal/common/logger"
+	"github.com/sarathi/sarathi/backend/internal/common/response"
 )
 
 // App holds process-wide dependencies.

@@ -8,14 +8,24 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 func main() {
 	ctx := context.Background()
 
-	redisClient, err := cache.NewRedisClient(ctx)
+	redisClient, err := cache.NewClient(ctx, cache.Options{
+		Addr:         "localhost:6379",
+		Password:     "",
+		DB:           0,
+		PoolSize:     10,
+		MinIdleConns: 5,
+		DialTimeout:  5 * time.Second,
+		ReadTimeout:  3 * time.Second,
+		WriteTimeout: 3 * time.Second,
+	})
 	if err != nil {
 		log.Fatalf("Failed to initialize Redis: %v", err)
 	}
@@ -28,7 +38,7 @@ func main() {
 	// Your existing HTTP server initialization goes here.
 
 	// Keep the application alive as your normal server does.
-	_ = os.Signal
-	_ = signal.Notify
-	_ = syscall.SIGINT
+	sigCh := make(chan os.Signal, 1)
+	signal.Notify(sigCh, syscall.SIGINT, syscall.SIGTERM)
+	<-sigCh
 }

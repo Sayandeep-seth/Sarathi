@@ -12,7 +12,7 @@ import (
 
 	qrcode "github.com/skip2/go-qrcode"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // QRGenerator issues signed, rotating QR tokens.

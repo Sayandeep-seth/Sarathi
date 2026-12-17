@@ -6,10 +6,10 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/internal/cache"
-	"sarathi/internal/common/utils"
-	"sarathi/internal/dispatch"
-	"sarathi/internal/websocket"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/dispatch"
+	"github.com/sarathi/sarathi/backend/internal/websocket"
 )
 
 // Geofence keeps demo cars inside the showroom's area.

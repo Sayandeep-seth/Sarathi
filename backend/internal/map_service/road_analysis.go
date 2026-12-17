@@ -6,9 +6,9 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/app/config"
-	"sarathi/internal/ai"
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/app/config"
+	"github.com/sarathi/sarathi/backend/internal/ai"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 // RoadAttr is what we know about a road's physical size.

@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strconv"
 
-	"sarathi/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Rank scores candidates: closeness matters most, then rating and acceptance rate.

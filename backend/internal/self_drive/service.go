@@ -7,13 +7,13 @@ import (
 	"strings"
 	"time"
 
-	"sarathi/internal/booking"
-	"sarathi/internal/common/constants"
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/utils"
-	"sarathi/internal/payments"
-	"sarathi/internal/pricing"
-	"sarathi/internal/vehicles"
+	"github.com/sarathi/sarathi/backend/internal/booking"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
+	"github.com/sarathi/sarathi/backend/internal/payments"
+	"github.com/sarathi/sarathi/backend/internal/pricing"
+	"github.com/sarathi/sarathi/backend/internal/vehicles"
 )
 
 type Service struct {

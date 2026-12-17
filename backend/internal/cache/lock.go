@@ -9,8 +9,8 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/utils"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // ErrLockNotAcquired is returned when a lock is held by someone else.

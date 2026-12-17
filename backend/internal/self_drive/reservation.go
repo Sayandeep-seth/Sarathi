@@ -3,7 +3,7 @@ package self_drive
 import (
 	"context"
 
-	"sarathi/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/cache"
 )
 
 const calendarDays = 3650 // day-index bitmap from 2024-01-01

@@ -6,8 +6,8 @@ package gps
 import (
 	"time"
 
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/utils"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 // Ping is one GPS sample.

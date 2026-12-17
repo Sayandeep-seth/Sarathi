@@ -3,9 +3,9 @@ package driver
 import (
 	"net/http"
 
-	apperr "sarathi/internal/common/errors"
-	"sarathi/internal/common/response"
-	"sarathi/internal/common/utils"
+	apperr "github.com/sarathi/sarathi/backend/internal/common/errors"
+	"github.com/sarathi/sarathi/backend/internal/common/response"
+	"github.com/sarathi/sarathi/backend/internal/common/utils"
 )
 
 type Handler struct{ svc *Service }

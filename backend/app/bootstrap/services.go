@@ -7,32 +7,32 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/app/config"
-	"sarathi/internal/ai"
-	"sarathi/internal/analytics"
-	"sarathi/internal/booking"
-	"sarathi/internal/cache"
-	"sarathi/internal/common/constants"
-	"sarathi/internal/daily_bus"
-	"sarathi/internal/dispatch"
-	"sarathi/internal/driver"
-	"sarathi/internal/gps"
-	"sarathi/internal/luxury_bus"
-	"sarathi/internal/map_service"
-	"sarathi/internal/notifications"
-	"sarathi/internal/payments"
-	"sarathi/internal/pickup_return"
-	"sarathi/internal/premium"
-	"sarathi/internal/pricing"
-	"sarathi/internal/self_drive"
-	"sarathi/internal/shared_ride"
-	"sarathi/internal/stations/ev"
-	"sarathi/internal/stations/petrol"
-	"sarathi/internal/test_drive"
-	"sarathi/internal/tourist"
-	"sarathi/internal/transit_pass"
-	"sarathi/internal/vehicles"
-	"sarathi/internal/websocket"
+	"github.com/sarathi/sarathi/backend/app/config"
+	"github.com/sarathi/sarathi/backend/internal/ai"
+	"github.com/sarathi/sarathi/backend/internal/analytics"
+	"github.com/sarathi/sarathi/backend/internal/booking"
+	"github.com/sarathi/sarathi/backend/internal/cache"
+	"github.com/sarathi/sarathi/backend/internal/common/constants"
+	"github.com/sarathi/sarathi/backend/internal/daily_bus"
+	"github.com/sarathi/sarathi/backend/internal/dispatch"
+	"github.com/sarathi/sarathi/backend/internal/driver"
+	"github.com/sarathi/sarathi/backend/internal/gps"
+	"github.com/sarathi/sarathi/backend/internal/luxury_bus"
+	"github.com/sarathi/sarathi/backend/internal/map_service"
+	"github.com/sarathi/sarathi/backend/internal/notifications"
+	"github.com/sarathi/sarathi/backend/internal/payments"
+	"github.com/sarathi/sarathi/backend/internal/pickup_return"
+	"github.com/sarathi/sarathi/backend/internal/premium"
+	"github.com/sarathi/sarathi/backend/internal/pricing"
+	"github.com/sarathi/sarathi/backend/internal/self_drive"
+	"github.com/sarathi/sarathi/backend/internal/shared_ride"
+	"github.com/sarathi/sarathi/backend/internal/stations/ev"
+	"github.com/sarathi/sarathi/backend/internal/stations/petrol"
+	"github.com/sarathi/sarathi/backend/internal/test_drive"
+	"github.com/sarathi/sarathi/backend/internal/tourist"
+	"github.com/sarathi/sarathi/backend/internal/transit_pass"
+	"github.com/sarathi/sarathi/backend/internal/vehicles"
+	"github.com/sarathi/sarathi/backend/internal/websocket"
 )
 
 // Services is the wired object graph shared by the api and worker binaries.
@@ -166,5 +166,7 @@ func (s *Services) Register(mux *http.ServeMux) {
 	for _, r := range s.routes {
 		r.Register(mux)
 	}
-	mux.HandleFunc("GET /ws", s.Hub.ServeWS)
+	mux.HandleFunc("GET /ws", func(w http.ResponseWriter, r *http.Request) {
+		websocket.ServeWS(s.Hub, "", "", w, r)
+	})
 }

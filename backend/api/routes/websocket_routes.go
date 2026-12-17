@@ -1,31 +1,31 @@
 package routes
 
 import (
-    "net/http"
+	"net/http"
 
-    sarathiws "your-module-name/internal/websocket"
+	sarathiws "github.com/sarathi/sarathi/backend/internal/websocket"
 )
 
 func RegisterWebSocketRoutes(
-    mux *http.ServeMux,
-    hub *sarathiws.Hub,
+	mux *http.ServeMux,
+	hub *sarathiws.Hub,
 ) {
-    mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/ws", func(w http.ResponseWriter, r *http.Request) {
 
-        // TEMPORARY DEVELOPMENT IDENTITY
-        // Replace this with real JWT authentication.
-        userID := r.URL.Query().Get("user_id")
-        role := r.URL.Query().Get("role")
+		// TEMPORARY DEVELOPMENT IDENTITY
+		// Replace this with real JWT authentication.
+		userID := r.URL.Query().Get("user_id")
+		role := r.URL.Query().Get("role")
 
-        if userID == "" || role == "" {
-            http.Error(
-                w,
-                "Missing user identity",
-                http.StatusUnauthorized,
-            )
-            return
-        }
+		if userID == "" || role == "" {
+			http.Error(
+				w,
+				"Missing user identity",
+				http.StatusUnauthorized,
+			)
+			return
+		}
 
-        sarathiws.ServeWS(hub, userID, role, w, r)
-    })
+		sarathiws.ServeWS(hub, userID, role, w, r)
+	})
 }

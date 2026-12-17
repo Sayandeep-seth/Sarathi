@@ -20,10 +20,10 @@ import (
 	"github.com/gorilla/websocket"
 	"github.com/redis/go-redis/v9"
 
-	"sarathi/backend/internal/dispatch"
-	"sarathi/backend/internal/geo"
-	"sarathi/backend/internal/realtime"
-	"sarathi/backend/internal/realtime/handlers"
+	"github.com/sarathi/sarathi/backend/internal/dispatch"
+	"github.com/sarathi/sarathi/backend/internal/geo"
+	"github.com/sarathi/sarathi/backend/internal/realtime"
+	"github.com/sarathi/sarathi/backend/internal/realtime/handlers"
 )
 
 func main() {
@@ -65,7 +65,7 @@ func main() {
 
 	drivers := geo.NewDriverIndex(rdb, log)
 	stations := geo.NewStationTracker(rdb, pub)
-	disp := dispatch.NewService(rdb, drivers, pub, nil /* plug your Postgres TripRepository */, log)
+	disp := dispatch.NewTripService(rdb, drivers, pub, nil /* plug your Postgres TripRepository */, log)
 
 	handlers.Register(router, handlers.Deps{
 		Drivers: drivers, Stations: stations, Dispatch: disp, Pub: pub, Log: log,
